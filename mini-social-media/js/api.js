@@ -1,0 +1,2 @@
+/* Backend integration point. Demo mode stores fictional data locally. Replace methods with fetch calls to PHP endpoints. */
+const API = {mode:'demo', async request(path,options={}) { const response=await fetch(path,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(options.headers||{})},...options});if(!response.ok)throw new Error('Request failed ('+response.status+')');return response.json(); }};
